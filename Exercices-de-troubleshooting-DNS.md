@@ -19,8 +19,7 @@ Et en effet dans la configuration le mauvais reaseux a été indiquer.
 Aller dans la configuration et reparée l'addresse du resseaux.
 Et avec cette solution on voit que le ping fonctionne.
 
-![Screenshot 2024-11-27 112153](https://github.com/user-attachments/assets/ece23662-8c5b-49ad-9f6e-e06d90349b82)
-
+![Screenshot 2024-11-27 112153](https://github.com/user-attachments/assets/3effb68e-dd14-4ce2-a879-9aa94b8436b0)
 
 # Situation 2
 
