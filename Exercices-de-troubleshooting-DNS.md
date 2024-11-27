@@ -7,6 +7,7 @@ Lors de l'exécution de la commande ping google.com, l'erreur suivante s'affiche
 ![Screenshot 2024-11-27 110955](https://github.com/user-attachments/assets/fb53ff76-8d71-490e-ac30-580272bd4bcd)
 * Apres avoir fait un dig vers google.com on voit que la recursion n'est pas disbonible. 
 ![Screenshot 2024-11-27 111413](https://github.com/user-attachments/assets/c47d780f-edbe-4a59-a6f2-d07b8b1ebcb5)
+
 ## Description du problème
 L'erreur "Temporary failure in name resolution" est causée par un problème au niveau de la configuration DNS notament au niveaux de la recursion:
 Le fichier /etc/named.conf est mal configuré.
@@ -28,6 +29,11 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 ![Screenshot 2024-11-27 113352](https://github.com/user-attachments/assets/3b4b67d1-bfa4-440d-8161-c80b5fbd5944)
 ![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
 
+## Collecte des symptômes
+Lorsque on ping www.woodytoys.lab il y'a pas de packet envoyé entre le resolver et le soa.
+![Screenshot 2024-11-27 113814](https://github.com/user-attachments/assets/3fd96349-ecb2-4b7c-8fa9-70b88bdf8315)
 
+## Description du problème
+L'erreur est probalement du a une mal configuration dans le forwarding dans le resolver.
 
 # Situation 3
