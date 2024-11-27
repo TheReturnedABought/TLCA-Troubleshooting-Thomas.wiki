@@ -16,7 +16,7 @@ Le fichier /etc/named.conf est mal configuré.
 Et en effet dans la configuration le mauvais reaseux a été indiquer. 
 
 ## Proposition de solution
-Aller dans
+Aller dans la configuration et reparée l'addresse du resseaux.
 
 # Situation 2
 
