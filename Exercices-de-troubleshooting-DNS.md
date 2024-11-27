@@ -30,7 +30,9 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 ![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
 
 ## Collecte des symptômes
-* Lorsque on ping www.woodytoys.lab on ne trouve pas le nom de domain
+* Lorsque on fait un dig pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain
+![Screenshot 2024-11-27 123206](https://github.com/user-attachments/assets/90ef29b4-473b-4c7c-947d-f9cd583b4359)
+
 * On voit que le resolver (192.168.0.2) n'interagise pas avec le soa (192.168.0.3).
 ![Screenshot 2024-11-27 120732](https://github.com/user-attachments/assets/2e9128cf-7043-46e7-b313-f45f25eca467)
 
@@ -42,8 +44,9 @@ Le Soa a pas été correctement configurée car elle ecoute pas sur la bonne add
 
 ## Proposition de solution
 Changer le "listen-on {127.0.0.1;}"  en "listen-on {any;}".
-Et avec cette solution on voit que le ping fonctionne.
+Et avec cette solution on voit que le ping et le dig fonctionne.
 
 ![Screenshot 2024-11-27 121924](https://github.com/user-attachments/assets/631e516d-888a-4487-a767-62a589e2d86d)
+![Screenshot 2024-11-27 123458](https://github.com/user-attachments/assets/248d71a0-d8c8-4efa-8612-b7bde1549ceb)
 
 # Situation 3
