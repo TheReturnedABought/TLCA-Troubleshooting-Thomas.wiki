@@ -17,7 +17,7 @@ Le fichier /etc/named.conf est mal configuré.
 Et en effet dans la configuration le mauvais reaseux a été indiquer. 
 
 ## Proposition de solution
-Aller dans la configuration et reparée l'addresse du resseaux.
+Aller dans la configuration et reparée l'addresse du resseaux. (en changant 192.168.1.0 en 192.168.0.0 dans la configuration du recursion).
 Et avec cette solution on voit que le ping fonctionne.
 
 ![Screenshot 2024-11-27 112153](https://github.com/user-attachments/assets/3effb68e-dd14-4ce2-a879-9aa94b8436b0)
