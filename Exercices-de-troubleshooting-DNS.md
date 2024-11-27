@@ -1,6 +1,6 @@
 # Situation 1
 ## Identification du problème
-L'utilisateur signale qu'il ne parvient pas à résoudre des noms de domaine. Lors de l'exécution de la commande ping google.com, l'erreur suivante s'affiche :ping: google.com: Temporary failure in name resolution
+Lors de l'exécution de la commande ping google.com, l'erreur suivante s'affiche :ping: google.com: Temporary failure in name resolution
 
 ## Collecte des symptômes
 * Aucune conectivité dns avec le monde exteriur.
@@ -22,6 +22,12 @@ Et avec cette solution on voit que le ping fonctionne.
 ![Screenshot 2024-11-27 112153](https://github.com/user-attachments/assets/3effb68e-dd14-4ce2-a879-9aa94b8436b0)
 
 # Situation 2
+## Identification du problème
+Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exectution de la commande ping www.woodytoys.lab  L'erreur : ping: www.woodytoys.lab: Name or service not known.
+
+![Screenshot 2024-11-27 113352](https://github.com/user-attachments/assets/3b4b67d1-bfa4-440d-8161-c80b5fbd5944)
+![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
+
 
 
 # Situation 3
