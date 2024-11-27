@@ -36,7 +36,7 @@ Lors de l'exécution de la commande ping(client) google.com ca fontionne mais lo
 ![Screenshot 2024-11-27 131303](https://github.com/user-attachments/assets/8735cdd8-83c0-4f17-9de3-5f6c7a9a6b8d)
 
 
-* On voit que le resolver (192.168.0.2) n'interagise pas avec le soa (192.168.0.3).
+* On voit que le resolver (192.168.0.2) n'interagise pas avec le soa (192.168.0.3) mais reponds plusieurs fois.
 ![Screenshot 2024-11-27 120732](https://github.com/user-attachments/assets/2e9128cf-7043-46e7-b313-f45f25eca467)
 
 
