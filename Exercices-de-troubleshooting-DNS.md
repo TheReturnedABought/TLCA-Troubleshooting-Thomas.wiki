@@ -10,6 +10,7 @@ L'utilisateur signale qu'il ne parvient pas à résoudre des noms de domaine. Lo
 ## Description du problème
 L'erreur "Temporary failure in name resolution" est causée par un problème au niveau de la configuration DNS notament au niveaux de la recursion:
 Le fichier /etc/named.conf est mal configuré.
+
 ![Screenshot 2024-11-27 111643](https://github.com/user-attachments/assets/127b9618-cbaa-4119-9edc-4e38712152dc)
 
 Et en effet dans la configuration le mauvais reaseux a été indiquer. 
