@@ -1,11 +1,11 @@
 # Situation 1
 ## Identification du problème
-Lors de l'exécution de la commande ping google.com, l'erreur suivante s'affiche :ping: google.com: Temporary failure in name resolution
+Lors de l'exécution de la commande ping(client) google.com, l'erreur suivante s'affiche :ping: google.com: Temporary failure in name resolution
 
 ## Collecte des symptômes
 * Aucune conectivité dns avec le monde exteriur.
 ![Screenshot 2024-11-27 110955](https://github.com/user-attachments/assets/fb53ff76-8d71-490e-ac30-580272bd4bcd)
-* Apres avoir fait un dig vers google.com on voit que la recursion n'est pas disbonible. 
+* Apres avoir fait un dig(client) vers google.com on voit que la recursion n'est pas disbonible. 
 ![Screenshot 2024-11-27 111413](https://github.com/user-attachments/assets/c47d780f-edbe-4a59-a6f2-d07b8b1ebcb5)
 
 ## Description du problème
@@ -24,14 +24,17 @@ Et avec cette solution on voit que le ping fonctionne.
 
 # Situation 2
 ## Identification du problème
-Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exectution de la commande ping www.woodytoys.lab  L'erreur : ping: www.woodytoys.lab: Name or service not known.
+Lors de l'exécution de la commande ping(client) google.com ca fontionne mais lors de l'exectution de la commande ping(client) www.woodytoys.lab  L'erreur : ping: www.woodytoys.lab: Name or service not known.
 
 ![Screenshot 2024-11-27 113352](https://github.com/user-attachments/assets/3b4b67d1-bfa4-440d-8161-c80b5fbd5944)
 ![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
 
 ## Collecte des symptômes
-* Lorsque on fait un dig pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain
+* Lorsque on fait un dig(client et resolver) pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain mais dig(soa) le trouve.
 ![Screenshot 2024-11-27 123206](https://github.com/user-attachments/assets/90ef29b4-473b-4c7c-947d-f9cd583b4359)
+![Screenshot 2024-11-27 125857](https://github.com/user-attachments/assets/f9af9525-908e-4d1f-9f28-9ccceae42936)
+![Screenshot 2024-11-27 131303](https://github.com/user-attachments/assets/8735cdd8-83c0-4f17-9de3-5f6c7a9a6b8d)
+
 
 * On voit que le resolver (192.168.0.2) n'interagise pas avec le soa (192.168.0.3).
 ![Screenshot 2024-11-27 120732](https://github.com/user-attachments/assets/2e9128cf-7043-46e7-b313-f45f25eca467)
@@ -44,9 +47,24 @@ Le Soa a pas été correctement configurée car elle ecoute pas sur la bonne add
 
 ## Proposition de solution
 Changer le "listen-on {127.0.0.1;}"  en "listen-on {any;}".
-Et avec cette solution on voit que le ping et le dig fonctionne.
+Et avec cette solution on voit que le ping(client) et le dig(client) fonctionne.
 
 ![Screenshot 2024-11-27 121924](https://github.com/user-attachments/assets/631e516d-888a-4487-a767-62a589e2d86d)
 ![Screenshot 2024-11-27 123458](https://github.com/user-attachments/assets/248d71a0-d8c8-4efa-8612-b7bde1549ceb)
 
 # Situation 3
+## Identification du problème
+Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exectution de la commande ping www.woodytoys.lab  L'erreur : ping: www.woodytoys.lab: Name or service not known.
+
+![Screenshot 2024-11-27 123854](https://github.com/user-attachments/assets/86e33356-8bfc-459f-a4e4-43cbfd0e47c9)
+![Screenshot 2024-11-27 123837](https://github.com/user-attachments/assets/2ab5ff5b-8c6e-4cb5-a40d-e8ec46d6f561)
+
+## Collecte des symptômes
+* Lorsque on fait un dig(client) pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain
+![Screenshot 2024-11-27 124046](https://github.com/user-attachments/assets/e8494e9f-62fb-454d-812c-3ca6695ed30e)
+
+* On voit grace a wireshark que le resolver ne sait pas ce ou ce trouve www.woodytoys.lab et interagit pas avec le soa.
+![Screenshot 2024-11-27 124220](https://github.com/user-attachments/assets/cdc89a82-29df-49b0-b6fa-e281743d53a7)
+
+## Description du problème
+Le resolver ne foward pas les requetes vers le soa. Il est pas indiqué dans la confirguration que la zone www.woodytoys.lab se trouve dans 192.168.0.3
