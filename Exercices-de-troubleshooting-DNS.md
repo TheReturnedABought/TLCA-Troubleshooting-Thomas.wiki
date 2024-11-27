@@ -60,11 +60,24 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 ![Screenshot 2024-11-27 123837](https://github.com/user-attachments/assets/2ab5ff5b-8c6e-4cb5-a40d-e8ec46d6f561)
 
 ## Collecte des symptômes
-* Lorsque on fait un dig(client) pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain
+* Lorsque on fait un dig(client et resolver) pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain mais le dig sur le soa fonctionne.
 ![Screenshot 2024-11-27 124046](https://github.com/user-attachments/assets/e8494e9f-62fb-454d-812c-3ca6695ed30e)
+![Screenshot 2024-11-27 131828](https://github.com/user-attachments/assets/d48fc228-667d-4cea-9c76-c285b83f3079)
+![Screenshot 2024-11-27 131937](https://github.com/user-attachments/assets/ddaa5881-ec9a-42a7-916c-98c1f5119a62)
 
 * On voit grace a wireshark que le resolver ne sait pas ce ou ce trouve www.woodytoys.lab et interagit pas avec le soa.
 ![Screenshot 2024-11-27 124220](https://github.com/user-attachments/assets/cdc89a82-29df-49b0-b6fa-e281743d53a7)
 
 ## Description du problème
-Le resolver ne foward pas les requetes vers le soa. Il est pas indiqué dans la confirguration que la zone www.woodytoys.lab se trouve dans 192.168.0.3
+Le resolver ne foward pas les requetes vers le soa. Il est pas indiqué dans la confirguration que la zone woodytoys.lab se trouve dans le Soa 
+![Screenshot 2024-11-27 125037](https://github.com/user-attachments/assets/9cc21bad-dc38-4a79-a343-806dfded67c6)
+
+
+## Proposition de solution 
+Ajouter:
+"zone "woodytoys.lab" IN {  
+    type forward;  
+    forwarders { 192.168.0.3; };  
+	forward only;  
+};" et son egalement la configuration pour la zone inverse dans la configuration du resolver pour que il forward bien la requete. comme on voit ceci nous permet de ping(client) www.woodytoys.lab.
+![Screenshot 2024-11-27 132953](https://github.com/user-attachments/assets/c6197cee-f3e1-4f9a-bd52-be0fe86643d1)
