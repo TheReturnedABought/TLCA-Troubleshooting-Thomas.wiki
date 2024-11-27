@@ -43,6 +43,7 @@ Le Soa a pas été correctement configurée car elle ecoute pas sur la bonne add
 ## Proposition de solution
 Changer le "listen-on {127.0.0.1;}"  en "listen-on {any;}"
 Et avec cette solution on voit que le ping fonctionne.
+
 ![Screenshot 2024-11-27 121924](https://github.com/user-attachments/assets/631e516d-888a-4487-a767-62a589e2d86d)
 
 # Situation 3
