@@ -69,7 +69,7 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 ![Screenshot 2024-11-27 124220](https://github.com/user-attachments/assets/cdc89a82-29df-49b0-b6fa-e281743d53a7)
 
 ## Description du problème
-Le resolver ne foward pas les requetes vers le soa. Il est pas indiqué dans la confirguration que la zone woodytoys.lab se trouve dans le Soa 
+Le resolver ne foward pas les requetes vers le soa. Il est pas indiqué dans la confirguration que la zone woodytoys.lab se trouve dans le Soa.
 ![Screenshot 2024-11-27 125037](https://github.com/user-attachments/assets/9cc21bad-dc38-4a79-a343-806dfded67c6)
 
 
