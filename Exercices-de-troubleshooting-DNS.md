@@ -33,7 +33,11 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 Lorsque on ping www.woodytoys.lab il y'a pas de packet envoyé entre le resolver et le soa.
 ![Screenshot 2024-11-27 113814](https://github.com/user-attachments/assets/3fd96349-ecb2-4b7c-8fa9-70b88bdf8315)
 
+On voit egalement que le reolver arrive pas a attendre le port du Soa grace a wireshark.
+
+![Screenshot 2024-11-27 115019](https://github.com/user-attachments/assets/a084c75a-8981-449b-8759-70e92b215487)
+
 ## Description du problème
-L'erreur est probalement du a une mal configuration dans le forwarding dans le resolver.
+
 
 # Situation 3
