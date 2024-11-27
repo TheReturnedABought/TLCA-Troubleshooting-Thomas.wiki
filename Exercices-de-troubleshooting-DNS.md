@@ -30,9 +30,9 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 ![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
 
 ## Collecte des symptômes
-Lorsque on ping www.woodytoys.lab on ne trouve pas le nom de domain
+* Lorsque on ping www.woodytoys.lab on ne trouve pas le nom de domain
 
-On voit egalement que le reolver arrive pas a attendre le port du Soa grace a wireshark.
+* On voit egalement que le reolver arrive pas a attendre le port du Soa grace a wireshark.
 
 ![Screenshot 2024-11-27 115019](https://github.com/user-attachments/assets/a084c75a-8981-449b-8759-70e92b215487)
 
