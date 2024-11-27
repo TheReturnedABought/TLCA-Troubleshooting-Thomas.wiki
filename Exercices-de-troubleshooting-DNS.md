@@ -31,7 +31,7 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 
 ## Collecte des symptômes
 * Lorsque on ping www.woodytoys.lab on ne trouve pas le nom de domain
-* On voit que le resolver n'interagise pas avec le soa
+* On voit que le resolver (192.168.0.2) n'interagise pas avec le soa (192.168.0.3).
 ![Screenshot 2024-11-27 120732](https://github.com/user-attachments/assets/2e9128cf-7043-46e7-b313-f45f25eca467)
 
 
