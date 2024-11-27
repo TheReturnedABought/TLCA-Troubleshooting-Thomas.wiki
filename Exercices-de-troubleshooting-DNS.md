@@ -31,11 +31,18 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 
 ## Collecte des symptômes
 * Lorsque on ping www.woodytoys.lab on ne trouve pas le nom de domain
+* On voit que le resolver n'interagise pas avec le soa
+![Screenshot 2024-11-27 120732](https://github.com/user-attachments/assets/2e9128cf-7043-46e7-b313-f45f25eca467)
 
-* On voit egalement que le soa arrive pas a attendre le port du resolver grace a wireshark.
-![Screenshot 2024-11-27 115019](https://github.com/user-attachments/assets/a084c75a-8981-449b-8759-70e92b215487)
 
 ## Description du problème
+Le Soa a pas été correctement configurée car elle ecoute pas sur la bonne addresse.
 
+![Screenshot 2024-11-27 121644](https://github.com/user-attachments/assets/9ed9d8c7-7f3a-4e5c-b726-d7d7c3574b32)
+
+## Proposition de solution
+Changer le "listen-on {127.0.0.1;}"  en "listen-on {any;}"
+Et avec cette solution on voit que le ping fonctionne.
+![Screenshot 2024-11-27 121924](https://github.com/user-attachments/assets/631e516d-888a-4487-a767-62a589e2d86d)
 
 # Situation 3
