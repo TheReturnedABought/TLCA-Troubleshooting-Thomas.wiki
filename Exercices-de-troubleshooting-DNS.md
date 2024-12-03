@@ -2,6 +2,7 @@
 j'ai vue que il manque le forward only pour ces situations et je l'ai pas pris en compte pour la correction de ces réseaux.
 # Situation 1
 ## Identification du problème
+J'ai commencer le dhcp avec la comande `dhcpd`, le resolver et le soa avec `named`
 Lors de l'exécution de la commande ping(client) google.com, l'erreur suivante s'affiche :ping: google.com: Temporary failure in name resolution
 
 ## Collecte des symptômes
