@@ -34,7 +34,7 @@ Lors de l'exécution de la commande ping(client) google.com ca fontionne mais lo
 
 ![Screenshot 2024-11-27 113352](https://github.com/user-attachments/assets/3b4b67d1-bfa4-440d-8161-c80b5fbd5944)
 ![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
-
+Wireshark:
 ![Screenshot 2024-12-03 175312](https://github.com/user-attachments/assets/68bfc728-b4b1-4932-9be6-192516c114ef)
 Analyse du trace entre resolver et switch:
 ### Échec de la résolution DNS :
@@ -83,14 +83,12 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 ![Screenshot 2024-11-27 124046](https://github.com/user-attachments/assets/e8494e9f-62fb-454d-812c-3ca6695ed30e)
 ![Screenshot 2024-11-27 131828](https://github.com/user-attachments/assets/d48fc228-667d-4cea-9c76-c285b83f3079)
 ![Screenshot 2024-12-03 184631](https://github.com/user-attachments/assets/82f7656c-5719-4321-912e-04d82b338e0b)
-
-
-* 
+Wireshark:
 ![Screenshot 2024-12-03 183813](https://github.com/user-attachments/assets/3ae1dc09-7ff5-445d-9d82-227b874ff20a)
 Analyse de trace entre resolver et switch:
 Requêtes DNS :
 
-*Plusieurs requêtes DNS sont visibles pour le domaine woodytoys.lab.
+* Plusieurs requêtes DNS sont visibles pour le domaine woodytoys.lab.
 Les réponses `no such name` nos dis que le resolver DNS ne connais pas la zone de wwww.woodytoys.lab.
 
 ## Description du problème
