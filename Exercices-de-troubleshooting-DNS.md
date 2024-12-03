@@ -8,6 +8,8 @@ Lors de l'exécution de la commande ping(client) google.com, l'erreur suivante s
 ## Collecte des symptômes
 * Aucune conectivité dns avec le monde exteriur.
 ![Screenshot 2024-11-27 110955](https://github.com/user-attachments/assets/fb53ff76-8d71-490e-ac30-580272bd4bcd)
+* On aussi voit ici sur wireshark(entre le client et le switch) que les rquetes ont été refusé
+![Screenshot 2024-12-03 173523](https://github.com/user-attachments/assets/ae8600d8-d558-40e9-8a62-7ece8d31fd92)
 * Apres avoir fait un dig(client) vers google.com on voit que la recursion n'est pas disbonible. 
 ![Screenshot 2024-11-27 111413](https://github.com/user-attachments/assets/c47d780f-edbe-4a59-a6f2-d07b8b1ebcb5)
 
