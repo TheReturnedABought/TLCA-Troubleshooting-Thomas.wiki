@@ -29,6 +29,7 @@ Et avec cette solution on voit que le ping fonctionne.
 
 # Situation 2
 ## Identification du problème
+J'ai commencer le dhcp avec la comande `dhcpd`, le resolver et le soa avec `named`
 Lors de l'exécution de la commande ping(client) google.com ca fontionne mais lors de l'exectution de la commande ping(client) www.woodytoys.lab  L'erreur : ping: www.woodytoys.lab: Name or service not known.
 
 ![Screenshot 2024-11-27 113352](https://github.com/user-attachments/assets/3b4b67d1-bfa4-440d-8161-c80b5fbd5944)
@@ -71,6 +72,7 @@ Et avec cette solution on voit que le ping(client) et le dig(resolver) fonctionn
 
 # Situation 3
 ## Identification du problème
+J'ai commencer le dhcp avec la comande `dhcpd`, le resolver et le soa avec `named`
 Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exectution de la commande ping www.woodytoys.lab  L'erreur : ping: www.woodytoys.lab: Name or service not known.
 
 ![Screenshot 2024-11-27 123854](https://github.com/user-attachments/assets/86e33356-8bfc-459f-a4e4-43cbfd0e47c9)
