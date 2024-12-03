@@ -99,6 +99,6 @@ Le resolver ne foward pas les requetes vers le soa. Il est pas indiqué dans la 
 
 ## Proposition de solution 
 Ajouter:
-![Screenshot 2024-12-03 190037](https://github.com/user-attachments/assets/2d88ddab-7449-4b97-bbe1-2152ed4959f5)
-Ceci manque dans la configuration du resolver pour que il forward bien la requete. comme on voit si on l'ajoute ca nous permet de ping(client) www.woodytoys.lab.
-![Screenshot 2024-11-27 132953](https://github.com/user-attachments/assets/c6197cee-f3e1-4f9a-bd52-be0fe86643d1)
+* ![Screenshot 2024-12-03 190037](https://github.com/user-attachments/assets/2d88ddab-7449-4b97-bbe1-2152ed4959f5)
+* Ceci manque dans la configuration du resolver pour que il forward bien la requete. comme on voit si on l'ajoute ca nous permet de ping(client) www.woodytoys.lab.
+* ![Screenshot 2024-11-27 132953](https://github.com/user-attachments/assets/c6197cee-f3e1-4f9a-bd52-be0fe86643d1)
