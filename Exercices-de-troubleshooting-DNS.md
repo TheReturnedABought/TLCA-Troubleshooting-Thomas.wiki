@@ -34,16 +34,26 @@ Lors de l'exécution de la commande ping(client) google.com ca fontionne mais lo
 ![Screenshot 2024-11-27 113352](https://github.com/user-attachments/assets/3b4b67d1-bfa4-440d-8161-c80b5fbd5944)
 ![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
 
+![Screenshot 2024-12-03 175312](https://github.com/user-attachments/assets/68bfc728-b4b1-4932-9be6-192516c114ef)
+Analyse :
+Échec de la résolution DNS :
+*L'échec des requêtes DNS répétées pour www.woodytoys.lab suggère que :
+*Le domaine n'est pas correctement configuré dans la zone DNS.
+*Le résolveur local ne trouve pas le serveur DNS faisant autorité pour woodytoys.lab.
+*Il existe un problème de configuration sur le client ou le serveur.
+ICMP « Destination inaccessible » :
+*Ces messages surviennent généralement lorsqu'un paquet est envoyé à un port fermé sur une machine distante.
+*Il peut être lié à l'échec du DNS si le client tente de communiquer sur un port qui n'est pas ouvert.
+*Cause potentielle :
+
+*Mauvaise configuration des paramètres DNS ou enregistrements manquants pour woodytoys.lab.
+L'hôte 192.168.0.3 peut ne pas être configuré pour traiter les requêtes provenant de 192.168.0.2, ce qui provoque des erreurs ICMP.
+
 ## Collecte des symptômes
 * Lorsque on fait un dig(client et resolver) pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain mais dig(soa) le trouve.
 ![Screenshot 2024-11-27 123206](https://github.com/user-attachments/assets/90ef29b4-473b-4c7c-947d-f9cd583b4359)
 ![Screenshot 2024-11-27 125857](https://github.com/user-attachments/assets/f9af9525-908e-4d1f-9f28-9ccceae42936)
 ![Screenshot 2024-11-27 131303](https://github.com/user-attachments/assets/8735cdd8-83c0-4f17-9de3-5f6c7a9a6b8d)
-
-
-* On voit que le resolver (192.168.0.2) n'interagise pas avec le soa (192.168.0.3) mais reponds plusieurs fois.
-![Screenshot 2024-11-27 120732](https://github.com/user-attachments/assets/2e9128cf-7043-46e7-b313-f45f25eca467)
-
 
 ## Description du problème
 Le Soa a pas été correctement configurée car elle ecoute pas sur la bonne addresse.
