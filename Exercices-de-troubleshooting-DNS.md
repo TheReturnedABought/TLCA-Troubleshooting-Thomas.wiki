@@ -35,16 +35,18 @@ Lors de l'exécution de la commande ping(client) google.com ca fontionne mais lo
 ![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
 
 ![Screenshot 2024-12-03 175312](https://github.com/user-attachments/assets/68bfc728-b4b1-4932-9be6-192516c114ef)
-Analyse :
-Échec de la résolution DNS :
+Analyse du trace:
+### Échec de la résolution DNS :
+
 * L'échec des requêtes DNS répétées pour www.woodytoys.lab suggère que :
 * Le domaine n'est pas correctement configuré dans la zone DNS.
 * Le résolveur local ne trouve pas le serveur DNS faisant autorité pour woodytoys.lab.
 * Il existe un problème de configuration sur le client ou le serveur.
-ICMP « Destination inaccessible » :
-* Ces messages surviennent généralement lorsqu'un paquet est envoyé à un port fermé sur une machine distante.
-* Il peut être lié à l'échec du DNS si le client tente de communiquer sur un port qui n'est pas ouvert.
-* Cause potentielle :
+### ICMP « Destination inaccessible » :
+
+Ces messages surviennent généralement lorsqu'un paquet est envoyé à un port fermé sur une machine distante.
+Il peut être lié à l'échec du DNS si le client tente de communiquer sur un port qui n'est pas ouvert.
+Cause potentielle :
 
 * Mauvaise configuration des paramètres DNS ou enregistrements manquants pour woodytoys.lab.
 L'hôte 192.168.0.3 peut ne pas être configuré pour traiter les requêtes provenant de 192.168.0.2, ce qui provoque des erreurs ICMP.
