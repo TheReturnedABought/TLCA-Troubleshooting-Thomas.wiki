@@ -6,7 +6,7 @@ J'ai commencer le dhcp avec la comande `dhcpd`, le resolver et le soa avec `name
 Lors de l'exécution de la commande ping(client) google.com, l'erreur suivante s'affiche :ping: google.com: Temporary failure in name resolution
 
 ## Collecte des symptômes
-* Aucune conectivité dns avec le monde exteriur.
+* Selon Wireshark il y'aucune conectivité dns avec le monde exteriur.
 ![Screenshot 2024-11-27 110955](https://github.com/user-attachments/assets/fb53ff76-8d71-490e-ac30-580272bd4bcd)
 * On aussi voit ici sur wireshark(entre le client et le switch) que les rquetes ont été refusé
 ![Screenshot 2024-12-03 173523](https://github.com/user-attachments/assets/ae8600d8-d558-40e9-8a62-7ece8d31fd92)
