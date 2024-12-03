@@ -36,7 +36,7 @@ Lors de l'exécution de la commande ping(client) google.com ca fontionne mais lo
 ![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
 
 ![Screenshot 2024-12-03 175312](https://github.com/user-attachments/assets/68bfc728-b4b1-4932-9be6-192516c114ef)
-Analyse du trace:
+Analyse du trace entre resolver et switch:
 ### Échec de la résolution DNS :
 
 * L'échec des requêtes DNS répétées pour www.woodytoys.lab suggère que :
@@ -73,19 +73,25 @@ Et avec cette solution on voit que le ping(client) et le dig(resolver) fonctionn
 # Situation 3
 ## Identification du problème
 J'ai commencer le dhcp avec la comande `dhcpd`, le resolver et le soa avec `named`
-Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exectution de la commande ping www.woodytoys.lab  L'erreur : ping: www.woodytoys.lab: Name or service not known.
+Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'exectution de la commande ping www.woodytoys.lab  L'erreur : ping: www.woodytoys.lab: Name or service not known. L'erreur avec ping www.woodytoys.lab indique que le serveur DNS ne résout pas ce domaine local.
 
 ![Screenshot 2024-11-27 123854](https://github.com/user-attachments/assets/86e33356-8bfc-459f-a4e4-43cbfd0e47c9)
 ![Screenshot 2024-11-27 123837](https://github.com/user-attachments/assets/2ab5ff5b-8c6e-4cb5-a40d-e8ec46d6f561)
 
 ## Collecte des symptômes
-* Lorsque on fait un dig(client et resolver) pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain mais le dig sur le soa fonctionne.
+* Lorsque on fait un dig(client et resolver) pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain mais le dig sur le soa fonctionne. Ceci nos indiques que le resolver ne forward pas les requetes vers le soa.
 ![Screenshot 2024-11-27 124046](https://github.com/user-attachments/assets/e8494e9f-62fb-454d-812c-3ca6695ed30e)
 ![Screenshot 2024-11-27 131828](https://github.com/user-attachments/assets/d48fc228-667d-4cea-9c76-c285b83f3079)
-![Screenshot 2024-11-27 131937](https://github.com/user-attachments/assets/ddaa5881-ec9a-42a7-916c-98c1f5119a62)
+![Screenshot 2024-12-03 184631](https://github.com/user-attachments/assets/82f7656c-5719-4321-912e-04d82b338e0b)
 
-* On voit grace a wireshark que le resolver ne sait pas ce ou ce trouve www.woodytoys.lab et interagit pas avec le soa.
-![Screenshot 2024-11-27 124220](https://github.com/user-attachments/assets/cdc89a82-29df-49b0-b6fa-e281743d53a7)
+
+* 
+![Screenshot 2024-12-03 183813](https://github.com/user-attachments/assets/3ae1dc09-7ff5-445d-9d82-227b874ff20a)
+Analyse de trace entre resolver et switch:
+Requêtes DNS :
+
+*Plusieurs requêtes DNS sont visibles pour le domaine woodytoys.lab.
+Les réponses `no such name` nos dis que le resolver DNS ne connais pas la zone de wwww.woodytoys.lab.
 
 ## Description du problème
 Le resolver ne foward pas les requetes vers le soa. Il est pas indiqué dans la confirguration que la zone woodytoys.lab se trouve dans le Soa.
