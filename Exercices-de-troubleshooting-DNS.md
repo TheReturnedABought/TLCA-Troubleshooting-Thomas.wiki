@@ -53,7 +53,7 @@ Cause potentielle :
 L'hôte 192.168.0.3 peut ne pas être configuré pour traiter les requêtes provenant de 192.168.0.2, ce qui provoque des erreurs ICMP.
 
 ## Collecte des symptômes
-* Lorsque on fait un dig(client et resolver) pour avoir le serveur de www.woodytoys.lab on ne trouve pas le nom de domain mais dig(soa) le trouve. Ceci nous indique que c'est pas un probleme de zone mais de ecoute de port.
+* Lorsque nous utilisons la commande dig pour effectuer une requête DNS (du client ou du résolveur) afin d’obtenir des informations sur le domaine www.woodytoys.lab, la réponse indique que le nom de domaine n’existe pas (NXDOMAIN ou "No such name"). Cependant, lorsque nous utilisons la commande dig sur le SOA nous recevons une réponse valide. Cela signifie que la zone DNS woodytoys.lab est bien configurée et existe dans le serveur DNS. Ceci nous indique que c'est pas un probleme de zone mais de ecoute de port.
 ![Screenshot 2024-11-27 123206](https://github.com/user-attachments/assets/90ef29b4-473b-4c7c-947d-f9cd583b4359)
 ![Screenshot 2024-11-27 125857](https://github.com/user-attachments/assets/f9af9525-908e-4d1f-9f28-9ccceae42936)
 ![Screenshot 2024-11-27 131303](https://github.com/user-attachments/assets/8735cdd8-83c0-4f17-9de3-5f6c7a9a6b8d)
