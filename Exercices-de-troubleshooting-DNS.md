@@ -24,6 +24,11 @@ Un serveur DNS local qui ne peut pas transmettre la requête à un serveur en am
 Requêtes multiples similaires :
 
 Les requêtes répétées indiquent que le client tente de résoudre les noms plusieurs fois malgré les échecs. Cela peut être dû à une absence de réponse initiale ou à une mauvaise configuration du cache DNS local.
+Problèmes identifiés :
+Le problème principal semble être lié au serveur DNS refusant les requêtes. Cela pourrait être :
+Une configuration incorrecte du serveur DNS.
+Une absence d'accès à un DNS en amont.
+Des restrictions dans la configuration de zones ou des règles ACL.
 * Apres avoir fait un dig(client) vers google.com on voit que la recursion n'est pas disbonible. 
 ![Screenshot 2024-11-27 111413](https://github.com/user-attachments/assets/c47d780f-edbe-4a59-a6f2-d07b8b1ebcb5)
 
@@ -100,10 +105,25 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 Wireshark:
 ![Screenshot 2024-12-03 183813](https://github.com/user-attachments/assets/3ae1dc09-7ff5-445d-9d82-227b874ff20a)
 ### Analyse:
+Protocole DNS
 Requêtes DNS :
 
-* Plusieurs requêtes DNS sont visibles pour le domaine woodytoys.lab.
-Les réponses `no such name` nos dis que le resolver DNS ne connais pas la zone de wwww.woodytoys.lab.
+La machine 192.168.0.2 envoie plusieurs requêtes DNS vers différents serveurs DNS (par exemple, 199.7.91.13 et 199.7.83.42) pour résoudre le domaine woodytoys.lab.
+Les réponses montrent :
+Plusieurs enregistrements DNS négatifs (No such name), indiquant que le domaine woodytoys.lab n'existe pas.
+Les serveurs DNS consultés retournent des informations supplémentaires comme des enregistrements NSEC, qui indiquent l'absence de noms de domaine dans une plage donnée.
+Interprétation des réponses DNS :
+
+Ces réponses suggèrent que le domaine woodytoys.lab n'est pas configuré dans la zone DNS interrogée.
+Les requêtes répétées et les réponses similaires indiquent que le client persiste à résoudre un domaine inexistant, ce qui pourrait être lié à :
+Une erreur de configuration locale (mauvais domaine saisi).
+Une absence de configuration DNS pour woodytoys.lab.
+
+Problèmes identifiés :
+Le problème majeur ici est que le domaine woodytoys.lab n'existe pas dans les serveurs DNS interrogés.
+Cela peut indiquer :
+Une absence de configuration DNS correcte pour le domaine woodytoys.lab.
+Une configuration incorrecte de la machine cliente (tentative de résolution d'un domaine erroné).
 
 ## Description du problème
 Le resolver ne foward pas les requetes vers le soa. Il est pas indiqué dans la confirguration que la zone woodytoys.lab se trouve dans le Soa.
