@@ -61,7 +61,8 @@ Wireshark:
 * L'échec des requêtes DNS répétées pour www.woodytoys.lab suggère que :
 * Le domaine n'est pas correctement configuré dans la zone DNS.
 * Le résolveur local ne trouve pas le serveur DNS faisant autorité pour woodytoys.lab.
-* Il existe un problème de configuration sur le client ou le serveur.<br />
+* Il existe un problème de configuration sur le client ou le serveur.
+<br />
 ICMP « Destination inaccessible » :
 
 Ces messages surviennent généralement lorsqu'un paquet est envoyé à un port fermé sur une machine distante.
