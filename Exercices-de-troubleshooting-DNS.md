@@ -8,6 +8,22 @@ Lors de l'exécution de la commande ping(client) google.com, l'erreur suivante s
 ## Collecte des symptômes
 * On voit ici sur wireshark(entre le client et le switch) que les requetes ont été refusé
 ![Screenshot 2024-12-03 173523](https://github.com/user-attachments/assets/ae8600d8-d558-40e9-8a62-7ece8d31fd92)
+### Analyse:
+Protocole DNS
+Requêtes DNS :
+
+Plusieurs requêtes DNS sont envoyées depuis une machine locale (192.168.0.10) vers un serveur DNS (192.168.0.2).
+Ces requêtes concernent différents domaines :
+www.google.com
+www.woodytoys.lab
+Chaque requête reçoit une réponse indiquant un échec (Refused) pour A (adresse IPv4) et AAAA (adresse IPv6).
+Cela signifie que le serveur DNS interrogé refuse de résoudre ces noms de domaine. Cela peut indiquer :
+Une mauvaise configuration du serveur DNS.
+Des restrictions de résolution sur certains noms de domaine.
+Un serveur DNS local qui ne peut pas transmettre la requête à un serveur en amont.
+Requêtes multiples similaires :
+
+Les requêtes répétées indiquent que le client tente de résoudre les noms plusieurs fois malgré les échecs. Cela peut être dû à une absence de réponse initiale ou à une mauvaise configuration du cache DNS local.
 * Apres avoir fait un dig(client) vers google.com on voit que la recursion n'est pas disbonible. 
 ![Screenshot 2024-11-27 111413](https://github.com/user-attachments/assets/c47d780f-edbe-4a59-a6f2-d07b8b1ebcb5)
 
@@ -34,14 +50,14 @@ Lors de l'exécution de la commande ping(client) google.com ca fontionne mais lo
 ![Screenshot 2024-11-27 113331](https://github.com/user-attachments/assets/87c3cdb2-36a9-47cf-8cdd-7394554a8fd8)
 Wireshark:
 ![Screenshot 2024-12-03 175312](https://github.com/user-attachments/assets/68bfc728-b4b1-4932-9be6-192516c114ef)
-Analyse du trace entre resolver et switch:
-### Échec de la résolution DNS :
+### Analyse:
+Échec de la résolution DNS :
 
 * L'échec des requêtes DNS répétées pour www.woodytoys.lab suggère que :
 * Le domaine n'est pas correctement configuré dans la zone DNS.
 * Le résolveur local ne trouve pas le serveur DNS faisant autorité pour woodytoys.lab.
 * Il existe un problème de configuration sur le client ou le serveur.
-### ICMP « Destination inaccessible » :
+ICMP « Destination inaccessible » :
 
 Ces messages surviennent généralement lorsqu'un paquet est envoyé à un port fermé sur une machine distante.
 Il peut être lié à l'échec du DNS si le client tente de communiquer sur un port qui n'est pas ouvert.
@@ -83,7 +99,7 @@ Lors de l'exécution de la commande ping google.com ca fontionne mais lors de l'
 ![Screenshot 2024-12-03 184631](https://github.com/user-attachments/assets/82f7656c-5719-4321-912e-04d82b338e0b)
 Wireshark:
 ![Screenshot 2024-12-03 183813](https://github.com/user-attachments/assets/3ae1dc09-7ff5-445d-9d82-227b874ff20a)
-Analyse de trace entre resolver et switch:
+### Analyse:
 Requêtes DNS :
 
 * Plusieurs requêtes DNS sont visibles pour le domaine woodytoys.lab.
