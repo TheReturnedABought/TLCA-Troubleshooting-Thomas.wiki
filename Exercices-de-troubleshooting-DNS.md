@@ -126,6 +126,7 @@ Interprétation des réponses DNS :
 Problèmes identifiés :
 Le problème majeur ici est que le domaine woodytoys.lab n'existe pas dans les serveurs DNS interrogés.
 Cela peut indiquer :
+
 * Une absence de configuration DNS correcte pour le domaine woodytoys.lab.
 * Une configuration incorrecte de la machine cliente (tentative de résolution d'un domaine erroné).
 
