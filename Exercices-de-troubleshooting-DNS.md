@@ -61,7 +61,7 @@ Wireshark:
 * L'échec des requêtes DNS répétées pour www.woodytoys.lab suggère que :
 * Le domaine n'est pas correctement configuré dans la zone DNS.
 * Le résolveur local ne trouve pas le serveur DNS faisant autorité pour woodytoys.lab.
-* Il existe un problème de configuration sur le client ou le serveur.
+* Il existe un problème de configuration sur le client ou le serveur.<br />
 ICMP « Destination inaccessible » :
 
 Ces messages surviennent généralement lorsqu'un paquet est envoyé à un port fermé sur une machine distante.
@@ -108,10 +108,10 @@ Wireshark:
 Protocole DNS
 Requêtes DNS :
 
-La machine 192.168.0.2 envoie plusieurs requêtes DNS vers différents serveurs DNS (par exemple, 199.7.91.13 et 199.7.83.42) pour résoudre le domaine woodytoys.lab.
-Les réponses montrent :
+* La machine 192.168.0.2 envoie plusieurs requêtes DNS vers différents serveurs DNS (par exemple, 199.7.91.13 et 199.7.83.42) pour résoudre le domaine woodytoys.lab.
+* Les réponses montrent :
 Plusieurs enregistrements DNS négatifs (No such name), indiquant que le domaine woodytoys.lab n'existe pas.
-Les serveurs DNS consultés retournent des informations supplémentaires comme des enregistrements NSEC, qui indiquent l'absence de noms de domaine dans une plage donnée.
+* Les serveurs DNS consultés retournent des informations supplémentaires comme des enregistrements NSEC, qui indiquent l'absence de noms de domaine dans une plage donnée. <br /><br />
 Interprétation des réponses DNS :
 
 Ces réponses suggèrent que le domaine woodytoys.lab n'est pas configuré dans la zone DNS interrogée.
