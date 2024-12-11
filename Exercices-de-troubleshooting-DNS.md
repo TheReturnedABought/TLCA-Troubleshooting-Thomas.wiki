@@ -124,7 +124,10 @@ Interprétation des réponses DNS :
 * Une absence de configuration DNS pour woodytoys.lab.
 <br />
 Problèmes identifiés :
-Le problème majeur ici est que le domaine woodytoys.lab n'existe pas dans les serveurs DNS interrogés.
+
+*Le problème majeur ici est que le domaine woodytoys.lab n'existe pas dans les serveurs DNS interrogés.
+<br />
+
 Cela peut indiquer :
 
 * Une absence de configuration DNS correcte pour le domaine woodytoys.lab.
